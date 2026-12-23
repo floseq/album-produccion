@@ -320,7 +320,7 @@ F.push({n:G,nom:'El equipo completo',c:'#0b7484',d:'Menciones especiales',foto:'
 ENTREVISTADOS.forEach(sumaEq);
 MENCIONES.forEach(suma);
 RANDOM.forEach(o=>{o.n=F.length+1;o.fotos.forEach(([k,nom,x])=>F.push({n:F.length+1,nom,c:'#d90f74',d:'Random',foto:`random-${k}.jpg`,...x}))});
-F.push({n:F.length+1,nom:'La difícil',c:'#3b0b2c',d:'Una sola en todo el álbum',arte:svgB('#fff6c9','<path d="M100 40l24 54 58 7-43 39 12 58-51-29-51 29 12-58-43-39 58-7z" fill="#ffb000"/><path d="M100 40l24 54 58 7-82 28z" fill="#ffd95a"/>')});
+F.push({n:F.length+1,nom:'La difícil',c:'#3b0b2c',d:'Una sola en todo el álbum',foto:'dificil.jpg',pos:'50% 50%'});
 F.push({n:F.length+1,nom:'Arbolito humano',c:'#b3202c',d:'¡Feliz Navidad!',foto:'navidad.jpg',pos:'50% 50%'});
 F.push({n:F.length+1,nom:'Pidiendo deseos',c:'#0b7484',d:'¡Felices fiestas!',foto:'final.jpg',pos:'50% 50%'});
 const fig=n=>{const f=F[n-1];return`<span class="fig" style="--n:${f.c}">${f.foto?`<img src="${f.foto}" alt=""${f.pos?` style="object-position:${f.pos}"`:''}>`:f.arte}<span class="num${f.izq?' izq':''}">${n}</span><span class="nom">${f.nom}</span></span>`};
@@ -344,7 +344,7 @@ track.innerHTML=[
  sp(pg('eq entre',`<h3>Los entrevistados</h3>${cuatro(ENTREVISTADOS.slice(0,2))}`,'entrevistados'),pg('eq entre',`<h3>Y… ¡acción!</h3>${cuatro(ENTREVISTADOS.slice(2))}`)),
  ...pliego(MENCIONES),
  ...RANDOM.map((o,i)=>pg(`oficio mencion random tres ${i%2?'par':''}`,`<h2><span${i?'':' class="gran"'}>${o.t}</span></h2><div class="${o.l?'cinco '+o.l:'mixta'}">${o.fotos.map((_,k)=>slot(o.n+k)).join('')}</div><p class="pie mano">${o.f}</p>`,i?'':'random')).reduce((a,p,i,t)=>i%2?a:[...a,sp(p,t[i+1])],[]),
- sp(pg('eq dificil',`<h2>La figurita difícil</h2>${slot(F.length-2)}<p class="mano">Reservada para una mención sorpresa.</p>`),
+ sp(pg('eq dificil',`<h2>La figurita difícil</h2>${slot(F.length-2)}<p class="mano">La foto de perfil más buscada.</p>`),
   pg('navidad',`<h2>¡Feliz Navidad!</h2>${slot(F.length-1).replace('<button','<svg class="astro" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 29 31 4-23 21 6 32-27-16-27 16 6-32L6 39l31-4z" fill="#ffcb2e" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><button')}<p class="mano">El arbolito lo armamos entre todos.</p>`,'navidad')),
  sp(pg('tapa contra',`<h2><small>Les deseamos</small>felices fiestas</h2>${slot(F.length)}<span class="cinta">y un próspero año nuevo</span>`,'final'))
 ].join('');
