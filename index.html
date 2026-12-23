@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Álbum de Producción</title>
+<title>Álbum de Publicidad</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="¡Así vivimos el 2026! El álbum de figuritas del equipo de Producción.">
-<meta property="og:title" content="El álbum de Producción">
+<meta name="description" content="¡Así vivimos el 2026! El álbum de figuritas del equipo de Publicidad.">
+<meta property="og:title" content="El álbum de Publicidad">
 <meta property="og:description" content="¡Así vivimos el 2026!">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@500;700;800&family=Gochi+Hand&family=Oleo+Script+Swash+Caps:wght@700&family=Titan+One&display=swap">
@@ -202,7 +202,7 @@ dialog .acc .sec{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 <footer class="bar">
 <button class="ir" id="ant" aria-label="Página anterior">←</button>
 <span id="cuenta" aria-live="polite"></span>
-<span class="nota">Equipo de Producción, 2026</span>
+<span class="nota">Equipo de Publicidad, 2026</span>
 <button id="reset">Vaciar</button>
 <button class="ir" id="sig" aria-label="Página siguiente">→</button>
 </footer>
@@ -334,10 +334,10 @@ const hoja2=(o,i)=>pg(`oficio ${o.quien?'mencion ':''}${o.id} tres ${i%2?'par':'
 const paginas=l=>{let i=0;return l.flatMap(o=>o.hoja2?[oficio(o,i++),hoja2(o,i++)]:[oficio(o,i++)])};
 const pliego=l=>paginas(l).reduce((a,p,i,t)=>i%2?a:[...a,sp(p,t[i+1]||'')],[]);
 const cuatro=a=>`<div class="cuatro">${a.map(e=>`<div>${slot(e.n)}<p class="mano">${e.m}</p></div>`).join('')}</div>`;
-const tapaArte='<img class="arte" src="tapa.jpg" alt="El equipo de producción en una escalera mecánica, con licuados en la mano">';
+const tapaArte='<img class="arte" src="tapa.jpg" alt="El equipo de publicidad en una escalera mecánica, con licuados en la mano">';
 const track=document.getElementById('track');
 track.innerHTML=[
- sp(`<div class="mesa i"><button class="pack" data-sobre><em>Producción</em>Álbum 2026<small>4 figuritas</small></button></div>`,pg('tapa',`${tapaArte}<h1><small>El álbum de</small>Producción</h1><span class="cinta">¡Así vivimos el 2026!</span>`,'tapa')),
+ sp(`<div class="mesa i"><button class="pack" data-sobre><em>Publicidad</em>Álbum 2026<small>4 figuritas</small></button></div>`,pg('tapa',`${tapaArte}<h1><small>El álbum de</small>Publicidad</h1><span class="cinta">¡Así vivimos el 2026!</span>`,'tapa')),
  sp(pg('abrir',`<h2 class="logo">Abril</h2>${slot(1)}`,'abril'),pg('indice',`<h2>Un personaje, muchas profesiones</h2><div class="mini">${OFICIOS.map(o=>`<button data-ir="${o.id}" style="--c:${o.c}">${prop(o.props[0])}${o.t[0].toUpperCase()+o.t.slice(1)}</button>`).join('')}</div>`)),
  ...pliego(OFICIOS),
  sp(pg('eq nar',`<h2>Menciones especiales</h2><p class="papel mano">Para quienes hacen que todo salga (y que salga a tiempo).</p><div class="panel">${slot(G)}</div>`,'menciones')),
