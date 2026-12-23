@@ -354,7 +354,7 @@ const $=i=>document.getElementById(i),peg=new Set();
 const pinta=(nuevas=[])=>{
  document.querySelectorAll('.slot').forEach(s=>{const n=+s.dataset.n,ok=peg.has(n);s.setAttribute('aria-pressed',ok);s.setAttribute('aria-label',ok?`Ver figurita ${n}, ${F[n-1].nom}`:`Pegar figurita ${n}, ${F[n-1].nom}`);s.classList.toggle('pega',nuevas.includes(n))});
  $('cuenta').textContent=`${peg.size} de ${F.length} pegadas`;
- $('abrirSobre').textContent=peg.size==F.length?'¡Completo!':'Abrir sobre';$('abrirSobre').disabled=peg.size==F.length;
+ $('abrirSobre').textContent=peg.size==F.length?'¡Completo!':'Abrir sobre';$('abrirSobre').disabled=peg.size==F.length;$('reset').textContent=peg.size==F.length?'Vaciar':'Pegar todas';
 };
 /* navegación */
 const suave=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -377,7 +377,7 @@ const muestra=(t,ns,acc)=>{$('dt').textContent=t;$('cont').className=ns.length>1
 const sobre=()=>{const ns=F.map(f=>f.n).filter(n=>!peg.has(n)).sort(()=>Math.random()-.5).slice(0,4).sort((a,b)=>a-b);if(!ns.length)return;
  muestra(ns.length>1?'¡Te tocaron estas!':'¡La última!',ns,[['Pegar en el álbum',()=>{ns.forEach(n=>peg.add(n));pinta(ns);ve(document.querySelector(`.slot[data-n="${ns[0]}"]`).closest(innerWidth<680?'.page':'.spread'))}],['Guardar para después',null,1]])};
 $('abrirSobre').onclick=sobre;
-$('reset').onclick=()=>{peg.clear();pinta()};
+$('reset').onclick=()=>{if(peg.size==F.length){peg.clear();pinta();return}const ns=F.map(f=>f.n).filter(n=>!peg.has(n));ns.forEach(n=>peg.add(n));pinta(ns)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir],[data-sobre],.slot');if(!b)return;
  if(b.dataset.ir)irA(b.dataset.ir);else if('sobre'in b.dataset)sobre();
  else{const n=+b.dataset.n;if(peg.has(n))muestra(F[n-1].d,[n],[['Volver al álbum'],['Despegar',()=>{peg.delete(n);pinta()},1]]);else{peg.add(n);pinta([n])}}});
