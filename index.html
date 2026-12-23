@@ -349,17 +349,12 @@ track.innerHTML=[
 ].join('');
 document.querySelectorAll('.panel .marco').forEach(m=>m.style.height='100%');
 /* estado */
-const K='album-produccion-v20',$=i=>document.getElementById(i);
-let peg=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,70,71]);
-/* si se agregaron páginas, corre los números de lo ya pegado y deja pegadas las nuevas: [versión vieja, desde, cuántas, otras a pegar, reordenar] */
-try{const lee=k=>JSON.parse(localStorage.getItem(k)),pasos=[['v1',3,1],['v2',5,5],['v3',10,5],['v4',5,2],['v5',99,0,[4]],['v6',18,1,[17]],['v7',20,1,[19]],['v8',23,4,[21,22]],['v9',32,6],['v10',99,0,[28,29,30,31]],['v11',99,0,[32,33,34,35],n=>n<28||n>41?n:n>37?n-10:n+4],['v12',42,7],['v13',50,1],['v14',49,7],['v15',99,0,[],n=>n<28?n:n>31?n-4:0],['v16',99,0,[28,29]],['v17',52,18],['v18',99,0,[],n=>n<63?n:n>63?n-1:0],['v19',71,1]];let g=lee(K);
- for(let i=pasos.length-1;!g&&i>=0;i--){g=lee('album-produccion-'+pasos[i][0]);if(g)for(const[,d,c,e=[],m]of pasos.slice(i))g=[...g.map(n=>m?m(n):n>=d?n+c:n),...Array.from({length:c},(_,x)=>d+x),...e]}
- if(Array.isArray(g))peg=new Set(g.filter(n=>n))}catch(e){}
+/* arranca vacío cada vez que se abre: no se guarda nada */
+const $=i=>document.getElementById(i),peg=new Set();
 const pinta=(nuevas=[])=>{
  document.querySelectorAll('.slot').forEach(s=>{const n=+s.dataset.n,ok=peg.has(n);s.setAttribute('aria-pressed',ok);s.setAttribute('aria-label',ok?`Ver figurita ${n}, ${F[n-1].nom}`:`Pegar figurita ${n}, ${F[n-1].nom}`);s.classList.toggle('pega',nuevas.includes(n))});
  $('cuenta').textContent=`${peg.size} de ${F.length} pegadas`;
  $('abrirSobre').textContent=peg.size==F.length?'¡Completo!':'Abrir sobre';$('abrirSobre').disabled=peg.size==F.length;
- try{localStorage.setItem(K,JSON.stringify([...peg]))}catch(e){}
 };
 /* navegación */
 const suave=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
