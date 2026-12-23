@@ -128,7 +128,8 @@ h1,h2,h3,p{margin:0}
 .eq h2{font:400 13.4cqw/.95 "Alfa Slab One",serif;transform:rotate(-3deg);margin-top:4cqw}
 .eq h3{font:400 7cqw/1 "Alfa Slab One",serif}
 .papel{background:#fff;color:#22303a;padding:3cqw 5cqw;transform:rotate(1.5deg);align-self:flex-start;clip-path:polygon(0 6%,8% 0,22% 5%,40% 0,63% 6%,82% 1%,100% 5%,99% 94%,86% 100%,70% 95%,48% 100%,30% 95%,12% 100%,1% 94%)}
-.panel{flex:1;min-height:0;transform:rotate(-1.5deg);margin:1cqw 0 6cqw}
+.panel{flex:1;min-height:0;transform:rotate(-1.5deg);width:67cqw;align-self:center;margin:0 0 4cqw}
+.nar h2{font-size:12cqw;margin-top:0;position:relative;z-index:1}.nar .papel{padding:2.4cqw 5cqw}
 .cuatro{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:3cqw 5cqw;margin-bottom:5cqw}
 .cuatro>div{display:flex;flex-direction:column;gap:1.4cqw}
 .cuatro .marco{flex:1;min-height:0}
@@ -314,7 +315,7 @@ const suma=o=>{const d=(o.quien||'Barbie')+' '+o.t,mete=x=>F.push({n:F.length+1,
 const sumaEq=(e,i)=>{const b=eqB(i);e.n=F.length+1;F.push({n:e.n,nom:e.r,c:e.foto?'#d8400c':'#0b7484',foto:e.foto,ancha:e.ancha,pos:e.pos,d:e.m,arte:svgB(b.f,busto(b.o,(i*3+1)%4))})};
 OFICIOS.forEach(suma);
 const G=F.length+1;
-F.push({n:G,nom:'El equipo completo',c:'#d8400c',d:'Foto grupal, apaisada',arte:svgB('#ffc61a',[0,1,2,3,4].map(i=>busto({...eqB(i).o,ropa:['#d8400c','#0b7484','#d90f74'][i%3],tr:`translate(${-126+i*68} ${i%2?122:150}) scale(.9)`},i%4)).join(''),'-90 60 380 290')});
+F.push({n:G,nom:'El equipo completo',c:'#0b7484',d:'Menciones especiales',foto:'equipo.jpg',pos:'50% 50%'});
 
 ENTREVISTADOS.forEach(sumaEq);
 MENCIONES.forEach(suma);
